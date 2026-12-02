@@ -6,7 +6,7 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | SeleniumHQ | <docker-selenium@seleniumhq.org> | <https://github.com/SeleniumHQ> |
 
@@ -820,4 +820,3 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | redis.enabled | bool | `false` | Enable to install Redis along with Grid |
 | redis.architecture | string | `"standalone"` | Setup architecture |
 | redis.auth.enabled | bool | `false` | Disable authentication due to implementation still not supporting it |
-
