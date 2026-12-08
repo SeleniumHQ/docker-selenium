@@ -1,6 +1,6 @@
 module github.com/SeleniumHQ/docker-selenium/keda-external-scaler
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/go-logr/logr v1.4.4
