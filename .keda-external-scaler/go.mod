@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/go-logr/logr v1.4.4
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.85.1
 	google.golang.org/protobuf v1.36.12
 )
 
