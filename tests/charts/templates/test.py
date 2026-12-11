@@ -597,6 +597,20 @@ class ChartTemplateTests(unittest.TestCase):
                 count += 1
         self.assertEqual(count, len(resources_name), "No router or distributor deployment found")
 
+    def test_http_route_default_rule_targets_router(self):
+        routes = [doc for doc in LIST_OF_DOCUMENTS if doc and doc['kind'] == 'HTTPRoute']
+        self.assertEqual(len(routes), 1, "Expected exactly one HTTPRoute")
+        route = routes[0]
+        logger.info(f"Assert HTTPRoute {route['metadata']['name']} attaches to the Gateway and routes to the Router")
+        self.assertEqual(route['metadata']['name'], f'{RELEASE_NAME}selenium-httproute')
+        spec = route['spec']
+        self.assertEqual(spec['parentRefs'][0]['name'], 'my-gateway')
+        self.assertEqual(spec['hostnames'], ['grid.my.domain.com'])
+        rule = spec['rules'][0]
+        self.assertEqual(rule['matches'][0]['path'], {'type': 'PathPrefix', 'value': '/selenium'})
+        self.assertEqual(rule['backendRefs'], [{'name': f'{RELEASE_NAME}selenium-router', 'port': 4444}])
+        self.assertEqual(rule['timeouts'], {'request': '3600s', 'backendRequest': '3600s'})
+
 
 if __name__ == '__main__':
     failed = False

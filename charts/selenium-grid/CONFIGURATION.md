@@ -129,7 +129,7 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | httpRoute.annotations | object | `{}` | Custom annotations for HTTPRoute resource |
 | httpRoute.labels | object | `{}` | Custom labels for HTTPRoute resource |
 | httpRoute.parentRefs | list | `[]` | Gateways this route attaches to (e.g. `[{name: my-gateway, namespace: gateway-ns, sectionName: https}]`) |
-| httpRoute.hostnames | list | `[]` | Hostnames for the HTTPRoute. The first one is used to construct SE_NODE_GRID_URL when ingress is disabled |
+| httpRoute.hostnames | list | `[]` | Hostnames for the HTTPRoute. The first one is used to construct SE_NODE_GRID_URL when ingress is disabled (`ingress.enabled: false`) |
 | httpRoute.scheme | string | `"https"` | Scheme exposed by the Gateway listener. Used to construct SE_NODE_GRID_URL when ingress is disabled |
 | httpRoute.port | string | `""` | Port exposed by the Gateway listener. Empty means default port of the scheme. Used to construct SE_NODE_GRID_URL when ingress is disabled |
 | httpRoute.timeouts | object | `{}` | Timeouts for the default rule (e.g. `{request: 3600s, backendRequest: 3600s}`) |
