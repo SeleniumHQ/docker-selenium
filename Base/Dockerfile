@@ -7,12 +7,12 @@ LABEL org.opencontainers.image.source="https://github.com/${AUTHORS}/docker-sele
 ARG VERSION
 ARG RELEASE=selenium-${VERSION}
 # Default value should be aligned with upstream Selenium (https://github.com/SeleniumHQ/selenium/blob/trunk/MODULE.bazel)
-ARG OPENTELEMETRY_VERSION=1.67.0
+ARG OPENTELEMETRY_VERSION=1.68.0
 ARG GRPC_VERSION=1.84.0
-ARG NETTY_VERSION=4.2.19.Final
-ARG CS_VERSION=2.1.26
-ARG ENVSUBST_VERSION=1.5.6
-ARG CURL_VERSION=8.22.0
+ARG NETTY_VERSION=4.2.21.Final
+ARG CS_VERSION=2.1.27
+ARG ENVSUBST_VERSION=1.5.8
+ARG CURL_VERSION=8.24.0
 ARG PYTHON_VERSION=3.14
 
 #Arguments to define the user running Selenium
