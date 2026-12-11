@@ -218,6 +218,7 @@ edgeNode:
 
 relayNode:
   enabled: true
+  terminationGracePeriodSeconds: 10
   scaledOverProvisionRatio: 1.2
 
 videoRecorder:

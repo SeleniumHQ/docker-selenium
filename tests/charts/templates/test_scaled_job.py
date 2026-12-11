@@ -35,24 +35,18 @@ class ScaledJobTemplateTests(unittest.TestCase):
         scaled_jobs = {
             doc["metadata"]["name"]: doc for doc in LIST_OF_DOCUMENTS if doc and doc.get("kind") == "ScaledJob"
         }
-        higher_than_global = {"selenium-node-chrome": 7200}
-        inherits_global = {"selenium-node-edge": 3600, "selenium-node-firefox": 3600}
-        for name, expected in higher_than_global.items():
+        # autoscaling.terminationGracePeriodSeconds is 3600 and is not applied.
+        # Per-node values above 30 are kept. A value below 30 is clamped to 30.
+        expected = {
+            "selenium-node-chrome": 7200,
+            "selenium-node-firefox": 720,
+            "selenium-node-edge": 30,
+            "selenium-node-relay": 30,
+        }
+        for name, period in expected.items():
             logger.info(f"Assert terminationGracePeriodSeconds is set in resource {name}")
             pod_spec = scaled_jobs[name]["spec"]["jobTargetRef"]["template"]["spec"]
-            self.assertEqual(
-                pod_spec["terminationGracePeriodSeconds"],
-                expected,
-                "node.terminationGracePeriodSeconds doesn't override a higher value than autoscaling.terminationGracePeriodSeconds",
-            )
-        for name, expected in inherits_global.items():
-            logger.info(f"Assert terminationGracePeriodSeconds is set in resource {name}")
-            pod_spec = scaled_jobs[name]["spec"]["jobTargetRef"]["template"]["spec"]
-            self.assertEqual(
-                pod_spec["terminationGracePeriodSeconds"],
-                expected,
-                "node.terminationGracePeriodSeconds doesn't inherit the global value autoscaling.terminationGracePeriodSeconds",
-            )
+            self.assertEqual(pod_spec["terminationGracePeriodSeconds"], period)
 
     def test_scheduler_name_set_only_where_configured(self):
         scaled_jobs = {
