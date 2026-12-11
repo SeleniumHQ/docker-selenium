@@ -1,7 +1,10 @@
 matrix:
   browser:
+    '162':
+      FIREFOX_VERSION: '162.0'
+      FIREFOX_PLATFORMS: linux/amd64,linux/arm64
     '161':
-      FIREFOX_VERSION: '161.0'
+      FIREFOX_VERSION: 161.0.1
       FIREFOX_PLATFORMS: linux/amd64,linux/arm64
     '160':
       FIREFOX_VERSION: 160.0.1
@@ -9,13 +12,16 @@ matrix:
     '159':
       FIREFOX_VERSION: 159.0.1
       FIREFOX_PLATFORMS: linux/amd64,linux/arm64
+      CFT_VERSION: 159.0.8154.59
+      CHROME_VERSION: google-chrome-stable=159.0.8154.58-1
+      CHROME_PLATFORMS: linux/amd64,linux/arm64
     '158':
       FIREFOX_VERSION: 158.0.1
       FIREFOX_PLATFORMS: linux/amd64,linux/arm64
-      CFT_VERSION: 158.0.8127.88
-      CHROME_VERSION: google-chrome-stable=158.0.8127.88-1
+      CFT_VERSION: 158.0.8127.107
+      CHROME_VERSION: google-chrome-stable=158.0.8127.107-1
       CHROME_PLATFORMS: linux/amd64,linux/arm64
-      EDGE_VERSION: microsoft-edge-stable=158.0.4370.33-1
+      EDGE_VERSION: microsoft-edge-stable=158.0.4370.61-1
     '157':
       FIREFOX_VERSION: 157.0.1
       FIREFOX_PLATFORMS: linux/amd64,linux/arm64

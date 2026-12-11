@@ -6,7 +6,7 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | SeleniumHQ | <docker-selenium@seleniumhq.org> | <https://github.com/SeleniumHQ> |
 
@@ -18,11 +18,11 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://cloudpirates-io.github.io/helm-charts | postgresql(postgres) | ^0.22.0 |
+| https://cloudpirates-io.github.io/helm-charts | postgresql(postgres) | ^0.23.0 |
 | https://cloudpirates-io.github.io/helm-charts | redis | ^0.42.0 |
 | https://jaegertracing.github.io/helm-charts | jaeger | ^4.0.0 |
 | https://kedacore.github.io/charts | keda | ^2.21.0 |
-| https://prometheus-community.github.io/helm-charts | kube-prometheus-stack | ^93.0.0 |
+| https://prometheus-community.github.io/helm-charts | kube-prometheus-stack | ^94.0.0 |
 | https://traefik.github.io/charts | traefik | ^43.0.0 |
 
 ## Values
@@ -820,4 +820,3 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | redis.enabled | bool | `false` | Enable to install Redis along with Grid |
 | redis.architecture | string | `"standalone"` | Setup architecture |
 | redis.auth.enabled | bool | `false` | Disable authentication due to implementation still not supporting it |
-
