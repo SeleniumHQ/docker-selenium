@@ -45,7 +45,7 @@ jobs:
     # One native runner per architecture, in parallel. Building both on a single
     # runner means QEMU-emulating arm64, which ran past an hour and, on this
     # base, hit GNU tar failing under emulation entirely. The repo already uses
-    # ubuntu-24.04-arm for its arm64 tests and for build-images.yml.
+    # ubuntu-26.04-arm for its arm64 tests and for build-images.yml.
     name: Build ${{ matrix.arch }}
     needs: prepare
     strategy:
@@ -53,9 +53,9 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            os: ubuntu-24.04
+            os: ubuntu-26.04
           - arch: arm64
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
