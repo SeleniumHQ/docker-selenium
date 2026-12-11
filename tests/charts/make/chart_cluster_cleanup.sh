@@ -10,7 +10,8 @@ cleanup() {
     kind delete clusters ${CLUSTER_NAME}
   elif [ "${CLUSTER}" = "minikube" ]; then
     echo "Clean up Minikube cluster"
-    sudo -SE minikube delete
+    # Explicit env instead of `sudo -E`, which sudo-rs (Ubuntu 26.04) ignores.
+    sudo -S env "HOME=$HOME" CHANGE_MINIKUBE_NONE_USER=true minikube delete
   fi
 }
 

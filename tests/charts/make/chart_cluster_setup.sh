@@ -45,8 +45,9 @@ elif [ "${CLUSTER}" = "minikube" ]; then
   HOST_IP="$(hostname -I | cut -d' ' -f1)"
   echo "Start Minikube cluster"
   sudo chmod 777 /tmp
-  export CHANGE_MINIKUBE_NONE_USER=true
-  NO_PROXY="$NO_PROXY,$HOST_IP" sudo -SE minikube start --vm-driver=none \
+  # Pass the environment explicitly: Ubuntu 26.04 ships sudo-rs, which ignores `sudo -E`.
+  # HOME keeps minikube state and kubeconfig under the runner user, as `-E` used to.
+  sudo -S env "HOME=$HOME" "NO_PROXY=$NO_PROXY,$HOST_IP" CHANGE_MINIKUBE_NONE_USER=true minikube start --vm-driver=none \
   --kubernetes-version=${KUBERNETES_VERSION} --network-plugin=cni --cni=${CNI} --container-runtime=${CONTAINER_RUNTIME} --wait=all
   sudo chown -R $USER $HOME/.kube $HOME/.minikube
   if [ "${SERVICE_MESH}" = "true" ]; then
