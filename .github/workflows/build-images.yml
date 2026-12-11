@@ -211,7 +211,7 @@ jobs:
   build:
     # One native runner per architecture, in parallel. Building both on a single
     # runner means QEMU-emulating arm64, which ran past an hour; this costs about
-    # one amd64 build. The repo already uses ubuntu-24.04-arm for its arm64 tests.
+    # one amd64 build. The repo already uses ubuntu-26.04-arm for its arm64 tests.
     name: Build ${{ matrix.arch }} ${{ needs.decide.outputs.ci-tag }}
     needs: decide
     if: needs.decide.outputs.mode == 'build-and-push'
@@ -220,9 +220,9 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            os: ubuntu-24.04
+            os: ubuntu-26.04
           - arch: arm64
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read

@@ -41,17 +41,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            docker-version: '29.1.1'
+            docker-version: '29.10.2'
             python-version: '3.14'
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             mode: standalone
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            docker-version: '29.1.1'
+            docker-version: '29.10.2'
             python-version: '3.14'
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             mode: hub_node
     env:
       CLUSTER: ${{ matrix.cluster }}

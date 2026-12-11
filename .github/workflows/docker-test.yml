@@ -53,21 +53,21 @@ jobs:
             use-random-user: true
             test-video: false
             build-all: true
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
           - test-strategy: test
             use-random-user: false
             test-video: false
             build-all: true
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
           - test-strategy: test_video
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
             retain-on-failure:
@@ -75,7 +75,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
             retain-on-failure:
@@ -83,7 +83,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
             retain-on-failure:
@@ -91,7 +91,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
             retain-on-failure:
@@ -99,7 +99,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
             retain-on-failure:
@@ -107,14 +107,14 @@ jobs:
             use-random-user: false
             test-video: false
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
           - test-strategy: test_node_relay
             use-random-user: false
             test-video: false
             build-all: false
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             firefox-install-lang-package:
             enable-managed-downloads:
           ###
@@ -122,21 +122,21 @@ jobs:
             use-random-user: true
             test-video: false
             build-all: true
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: false
             enable-managed-downloads: false
           - test-strategy: test
             use-random-user: false
             test-video: false
             build-all: true
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: false
             enable-managed-downloads: false
           - test-strategy: test_video
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: true
             enable-managed-downloads: true
             retain-on-failure: true
@@ -144,7 +144,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: true
             enable-managed-downloads: true
             retain-on-failure: true
@@ -152,7 +152,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: true
             enable-managed-downloads: true
             retain-on-failure: true
@@ -160,7 +160,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: true
             enable-managed-downloads: false
             retain-on-failure: true
@@ -168,7 +168,7 @@ jobs:
             use-random-user: false
             test-video: true
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: true
             enable-managed-downloads: true
             retain-on-failure: true
@@ -176,14 +176,14 @@ jobs:
             use-random-user: false
             test-video: false
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: false
             enable-managed-downloads: true
           - test-strategy: test_node_relay
             use-random-user: false
             test-video: false
             build-all: false
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             firefox-install-lang-package: true
             enable-managed-downloads: true
     steps:

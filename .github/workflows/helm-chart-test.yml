@@ -68,84 +68,84 @@ jobs:
         # in charts/selenium-grid/README.md.
         # Recorded videos are checked in the job scenario on the newest versions only.
         include:
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: disabled
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: true
             test-strategy: job
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: true
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: deployment
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: job_https
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: job_hostname
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: deployment_https
-          - k8s-version: 'v1.37.2'
+          - k8s-version: 'v1.37.4'
             cluster: 'minikube'
-            helm-version: 'v4.3.2'
-            docker-version: '29.1.1'
+            helm-version: 'v4.3.3'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: playwright_connect_grid
           - k8s-version: 'v1.34.13'
             cluster: 'minikube'
-            helm-version: 'v3.22.1'
-            docker-version: '28.5.2'
+            helm-version: 'v3.22.2'
+            docker-version: '29.10.2'
             python-version: '3.14'
             test-upgrade: true
             service-mesh: false
-            os: ubuntu-22.04
+            os: ubuntu-26.04
             check-records-output: false
             test-strategy: job
     env:
