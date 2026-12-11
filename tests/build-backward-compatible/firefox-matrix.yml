@@ -1,7 +1,9 @@
 matrix:
   browser:
+    '162':
+      FIREFOX_VERSION: '162.0'
     '161':
-      FIREFOX_VERSION: '161.0'
+      FIREFOX_VERSION: 161.0.1
     '160':
       FIREFOX_VERSION: 160.0.1
     '159':
