@@ -20,7 +20,11 @@ name: Clean up PR images
 # workflow was failing, or before it existed.
 
 on:
-  pull_request_target:
+  # Plain pull_request, not pull_request_target: GitHub now blocks
+  # pull_request_target on public repositories by default (startup_failure).
+  # Only same-repository pull requests publish pr-* images (forks build in each
+  # job, see build-images.yml), and those runs get the repository secrets.
+  pull_request:
     types: [closed]
   schedule:
     # Weekly sweep for anything the close event missed.
@@ -33,8 +37,6 @@ on:
         type: string
         default: ''
 
-# pull_request_target is safe here only because this workflow never checks out or
-# runs any code from the pull request. It reads a number and calls an API.
 permissions:
   contents: read
   packages: write
@@ -48,13 +50,20 @@ jobs:
   cleanup:
     name: Delete pr-* image tags
     # Merged pull requests are skipped here; see the note above. A maintainer can
-    # still force one with workflow_dispatch and a pr-number.
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged == false
+    # still force one with workflow_dispatch and a pr-number. Fork pull requests
+    # publish no images and get no secrets, so they are skipped too.
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.pull_request.merged == false
+      && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@main
         with:
+          # Always the default branch: the cleanup script must not come from the
+          # pull request, and a closed pull request's merge ref may be gone.
+          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
 
       - name: Delete the tags
