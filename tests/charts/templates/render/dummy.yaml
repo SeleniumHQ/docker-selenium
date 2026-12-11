@@ -140,6 +140,18 @@ ingress:
     - hosts:
         - '*.my.domain.com'
 
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: my-gateway
+      namespace: gateway-ns
+      sectionName: https
+  hostnames:
+    - grid.my.domain.com
+  timeouts:
+    request: 3600s
+    backendRequest: 3600s
+
 isolateComponents: true
 
 components:

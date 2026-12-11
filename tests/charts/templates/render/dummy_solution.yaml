@@ -99,6 +99,18 @@ selenium-grid:
           - '*.my.domain.com'
         secretName: "selenium/my-external-secret"
 
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - name: my-gateway
+        namespace: gateway-ns
+        sectionName: https
+    hostnames:
+      - grid.my.domain.com
+    timeouts:
+      request: 3600s
+      backendRequest: 3600s
+
   isolateComponents: true
 
   components:
@@ -109,12 +121,40 @@ selenium-grid:
       extraEnvironmentVariables:
         - name: SE_JAVA_OPTS
           value: "-Xmx1g"
+      initContainers:
+        - name: fetch-agent
+          image: busybox:1.36
+          command: ["true"]
+          volumeMounts:
+            - name: agent
+              mountPath: /agent
+      extraVolumeMounts:
+        - name: agent
+          mountPath: /agent
+          readOnly: true
+      extraVolumes:
+        - name: agent
+          emptyDir: {}
     distributor:
       newSessionThreadPoolSize: 24
       serviceType: NodePort
       extraEnvironmentVariables:
         - name: SE_JAVA_OPTS
           value: "-Xmx1g"
+      initContainers:
+        - name: fetch-agent
+          image: busybox:1.36
+          command: ["true"]
+          volumeMounts:
+            - name: agent
+              mountPath: /agent
+      extraVolumeMounts:
+        - name: agent
+          mountPath: /agent
+          readOnly: true
+      extraVolumes:
+        - name: agent
+          emptyDir: {}
     eventBus:
       serviceType: NodePort
       extraEnvironmentVariables:

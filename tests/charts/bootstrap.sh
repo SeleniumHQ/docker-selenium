@@ -16,6 +16,14 @@ helm package charts/selenium-grid --version 1.0.0-SNAPSHOT -d tests/tests
 
 RELEASE_NAME="selenium"
 
+# The dummy values set most keys explicitly, so also render with the chart defaults only:
+# a template reading a key missing from values.yaml fails here and not on a user's install.
+helm template ${RELEASE_NAME} tests/tests/selenium-grid-1.0.0-SNAPSHOT.tgz >/dev/null
+if [ $? -ne 0 ]; then
+  echo "Failed to render the chart with default values"
+  exit 1
+fi
+
 helm template --debug ${RELEASE_NAME} --values tests/charts/templates/render/dummy.yaml \
   --set autoscaling.scalingType=job \
   --set-file 'nodeConfigMap.extraScripts.setFromCommand\.sh=tests/charts/templates/render/dummy_external.sh' \
