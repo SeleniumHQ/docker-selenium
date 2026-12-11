@@ -39,7 +39,7 @@ We have a CI pipeline to test the Helm chart with the following test cases.
 | Matrix                    | job      | deployment | job_https | job_hostname | deployment_https |
 |---------------------------|----------|------------|-----------|--------------|------------------|
 | Cluster                   | Minikube | Minikube   | Minikube  | Minikube     | Minikube         |
-| Kubernetes version        | v1.37.4  | v1.37.4    | v1.37.4   | v1.37.4      | v1.37.4          |
+| Kubernetes version        | v1.37.0  | v1.37.0    | v1.37.0   | v1.37.0      | v1.37.0          |
 | Autoscaling               | x        | x          | x         | x            | x                |
 | Scaling type `deployment` |          | x          |           |              | x                |
 | Scaling type `job`        | x        |            | x         | x            |                  |

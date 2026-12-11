@@ -40,14 +40,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Kubernetes versions must be in minikube's built-in list (newest: v1.37.0 in
+        # minikube v1.39.0). For a newer patch, minikube looks the tag up on the GitHub
+        # API without authentication and fails with 403 rate limit on shared runners.
         include:
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             docker-version: '29.10.2'
             python-version: '3.14'
             os: ubuntu-26.04
             mode: standalone
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             docker-version: '29.10.2'
             python-version: '3.14'

@@ -67,8 +67,11 @@ jobs:
         # One job runs on the oldest supported versions, see "Supported versions"
         # in charts/selenium-grid/README.md.
         # Recorded videos are checked in the job scenario on the newest versions only.
+        # Kubernetes versions must be in minikube's built-in list (newest: v1.37.0 in
+        # minikube v1.39.0). For a newer patch, minikube looks the tag up on the GitHub
+        # API without authentication and fails with 403 rate limit on shared runners.
         include:
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
@@ -78,7 +81,7 @@ jobs:
             os: ubuntu-26.04
             check-records-output: false
             test-strategy: disabled
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
@@ -88,7 +91,7 @@ jobs:
             os: ubuntu-26.04
             check-records-output: true
             test-strategy: job
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
@@ -98,7 +101,7 @@ jobs:
             os: ubuntu-26.04
             check-records-output: false
             test-strategy: deployment
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
@@ -108,7 +111,7 @@ jobs:
             os: ubuntu-26.04
             check-records-output: false
             test-strategy: job_https
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
@@ -118,7 +121,7 @@ jobs:
             os: ubuntu-26.04
             check-records-output: false
             test-strategy: job_hostname
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
@@ -128,7 +131,7 @@ jobs:
             os: ubuntu-26.04
             check-records-output: false
             test-strategy: deployment_https
-          - k8s-version: 'v1.37.4'
+          - k8s-version: 'v1.37.0'
             cluster: 'minikube'
             helm-version: 'v4.3.3'
             docker-version: '29.10.2'
