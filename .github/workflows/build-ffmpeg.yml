@@ -16,6 +16,12 @@ on:
         required: false
         type: boolean
         default: false
+  schedule:
+    # Rebuild and release every 5 days so `latest` picks up the newest Go,
+    # rclone and its dependencies (resolved at build time) and the latest
+    # patch of the pinned FFmpeg release branch. `*/5` runs on days
+    # 1,6,...,26,31 of the month, so the gap shrinks to 1-5 days at month end.
+    - cron: '0 2 */5 * *'
 
 jobs:
   prepare:
@@ -138,7 +144,7 @@ jobs:
   deploy:
     name: Deploy release
     needs: [prepare, merge]
-    if: ${{ github.event.inputs.release == 'true' }}
+    if: ${{ github.event_name == 'schedule' || github.event.inputs.release == 'true' }}
     runs-on: ubuntu-26.04
     permissions:
       contents: read
