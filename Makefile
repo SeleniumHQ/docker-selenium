@@ -395,6 +395,9 @@ test_dockerhub_description:
 test_logger:
 	python3 -m unittest discover -s tests/logger -v
 
+test_scan_images:
+	python3 -m unittest discover -s tests/scan_images -v
+
 update_release_version: install_python_deps
 	python3 scripts/release_preparation/update_versions.py --expected-base-version $(EXPECTED_BASE_VERSION)
 
