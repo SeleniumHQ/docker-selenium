@@ -156,6 +156,7 @@ isolateComponents: true
 
 components:
   router:
+    replicas: 2
     subPath: /selenium
     disableUI: true
     annotations:
@@ -215,6 +216,7 @@ components:
       - name: SE_JAVA_OPTS
         value: "-Xmx1g"
   sessionMap:
+    replicas: 2
     annotations:
       "restartOnUpdate": "true"
     serviceType: NodePort

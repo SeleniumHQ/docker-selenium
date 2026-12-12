@@ -1276,6 +1276,8 @@ This needs the Grid deployed in distributed mode (`isolateComponents: true`). In
 
 When the external datastore of a component is not enabled, the chart runs 1 replica of it, whatever value `replicas` has.
 
+A component that runs more than 1 replica uses a `RollingUpdate` strategy, with `maxSurge` and `maxUnavailable` from `global.seleniumGrid.updateStrategy.rollingUpdate` (1 and 0 by default), so its other replicas keep serving while it rolls out. This applies even though `global.seleniumGrid.updateStrategy.type` defaults to `Recreate`, which would stop all replicas at once. A strategy set on the component itself, such as `components.router.updateStrategy`, still takes precedence.
+
 Example values with Redis installed by the chart:
 
 ```yaml
