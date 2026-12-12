@@ -2,11 +2,6 @@ FROM ubuntu:resolute AS builder
 ARG FFMPEG_VERSION="9.0"
 ARG RCLONE_VER="latest"
 ARG GO_VERSION="latest"
-#ARG GO_CRYPTO_VERSION="v0.36.0"
-#ARG GO_OAUTH2_VERSION="v0.27.0"
-#ARG GO_NET_VERSION="v0.38.0"
-#ARG GOLANG_JWT_V4_VERSION="v4.5.2"
-#ARG GOLANG_JWT_V5_VERSION="v5.2.2"
 
 USER root
 
@@ -47,13 +42,10 @@ RUN cd /usr/local/src \
     && echo "Building rclone ${RCLONE_VER}" \
     && git clone -b ${RCLONE_VER} --single-branch --depth 1 https://github.com/rclone/rclone.git \
     && cd rclone \
-    # Patch deps version in go.mod to fix CVEs
-#    && sed -i "s|golang.org/x/crypto v.*|golang.org/x/crypto ${GO_CRYPTO_VERSION}|g" go.mod \
-#    && sed -i "s|golang.org/x/oauth2 v.*|golang.org/x/oauth2 ${GO_OAUTH2_VERSION}|g" go.mod \
-#    && sed -i "s|golang.org/x/net v.*|golang.org/x/net ${GO_NET_VERSION}|g" go.mod \
-#    && sed -i "s|github.com/golang-jwt/jwt/v5 v.*|github.com/golang-jwt/jwt/v5 ${GOLANG_JWT_V5_VERSION}|g" go.mod \
-#    && sed -i "s|github.com/golang-jwt/jwt/v4 v.*|github.com/golang-jwt/jwt/v4 ${GOLANG_JWT_V4_VERSION}|g" go.mod \
-#    && go mod tidy \
+    # Raise dependencies that have fixed CVEs but that the rclone release still pins
+    # lower. `@latest` only ever upgrades, so a newer rclone release is never pulled back.
+    && go get golang.org/x/crypto@latest go.opentelemetry.io/otel@latest go.opentelemetry.io/otel/trace@latest \
+    && go mod tidy \
     # Build rclone
     && make \
     && mv ~/go/bin/rclone /usr/local/bin/ \
