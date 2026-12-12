@@ -1010,6 +1010,7 @@ lifecycle: {{ $lifecycle | nindent 2 }}
 Define terminationGracePeriodSeconds of the node pod.
 1. IF KEDA is activated, scalingType is "deployment", use autoscaling.terminationGracePeriodSeconds
 2. IF node.terminationGracePeriodSeconds is greater than autoscaling.terminationGracePeriodSeconds, use node.terminationGracePeriodSeconds
+3. IF KEDA is activated, scalingType is "job", use the larger of 30 and node.terminationGracePeriodSeconds
 */}}
 {{- define "seleniumGrid.node.terminationGracePeriodSeconds" -}}
 {{- $autoscalingPeriod := default 0 .Values.autoscaling.terminationGracePeriodSeconds | int -}}
@@ -1017,8 +1018,8 @@ Define terminationGracePeriodSeconds of the node pod.
 {{- $period := $nodePeriod -}}
 {{- if and (eq .Values.autoscaling.scalingType "deployment") (eq (include "seleniumGrid.useKEDA" $) "true") -}}
   {{- $period = ternary $nodePeriod $autoscalingPeriod (gt $nodePeriod $autoscalingPeriod) -}}
-{{- else if and (eq .Values.autoscaling.scalingType "job") (eq (include "seleniumGrid.useKEDA" $) "true") }}
-  {{- $period = 30 -}}
+{{- else if and (eq .Values.autoscaling.scalingType "job") (eq (include "seleniumGrid.useKEDA" $) "true") -}}
+  {{- $period = max 30 $nodePeriod -}}
 {{- end -}}
 {{- $period -}}
 {{- end -}}
