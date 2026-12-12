@@ -1,3 +1,26 @@
+## :heavy_check_mark: selenium-grid-0.66.0
+
+- Chart is using image tag 4.55.0-20261212
+- Chart is tested on Kubernetes versions: v1.34.13,v1.37.0
+- Chart is tested on container runtime Docker versions: 29.10.2
+- Chart is tested on Helm versions: v3.22.2,v4.3.3
+- Chart is tested autoscaling capabilities with KEDA image tag: 2.20.1
+
+### Changed
+- [`10bd5c31`](http://github.com/seleniumhq/docker-selenium/commit/10bd5c31c524f40d34ee0d725bf5fbee5f99eff7) - [ci] Update tag 4.55.0-20261212 in docs and files :: Selenium CI Bot
+- [`7b8466ce`](http://github.com/seleniumhq/docker-selenium/commit/7b8466ce84b45ce80fd9d596c1f7b89dfdc570fe) - Update Helm release postgres to ^0.24.0 (#3350) :: renovate[bot]
+- [`3e8dc492`](http://github.com/seleniumhq/docker-selenium/commit/3e8dc49222386ccd21905f3267d4c1f026380765) - [ci] Update runners, Kubernetes, Helm and Docker versions in test matrices (#3349) :: Viet Nguyen Duc
+- [`0e586fa4`](http://github.com/seleniumhq/docker-selenium/commit/0e586fa479bfc4a9bff307b6d5ff94061f783735) - [chart] Add missing httpRoute values and fix template tests (#3346) :: Viet Nguyen Duc
+- [`deb580c2`](http://github.com/seleniumhq/docker-selenium/commit/deb580c2dc410ee1aaece614a82965faebb534eb) - K8s gateway api httproute (#3295) :: shcherbak
+- [`4966aa27`](http://github.com/seleniumhq/docker-selenium/commit/4966aa2758dbc17ec23dd2fb4dae246c784a83a1) - chart(feature): add extraVolumes, extraVolumeMounts and initContainers to router and distributor (#3253) :: Ilia Lazebnik
+- [`189ae4ab`](http://github.com/seleniumhq/docker-selenium/commit/189ae4ab150258b0c4cba954e56f8a6ef82a8fb1) - K8s: Hash only the config data in checksum/* pod annotations (#3237) :: Ilia Lazebnik
+- [`788884b8`](http://github.com/seleniumhq/docker-selenium/commit/788884b815166ee5f3d86225d2ab32b33a372c06) - [build] Update Base dependency versions and chart dependency (#3345) :: Viet Nguyen Duc
+- [`2484cab3`](http://github.com/seleniumhq/docker-selenium/commit/2484cab3990787410253d98c0186f37286d64a45) - Update Helm release kube-prometheus-stack to v94 (#3334) :: renovate[bot]
+- [`aed843a3`](http://github.com/seleniumhq/docker-selenium/commit/aed843a3a4dc1ccb9a39ff85835afcdc9cbbcded) - Update Helm release postgres to ^0.23.0 (#3337) :: renovate[bot]
+- [`f7a000a5`](http://github.com/seleniumhq/docker-selenium/commit/f7a000a54be4652b890381cf26876e9e202af81e) - Update Helm release redis to ^0.42.0 (#3330) :: renovate[bot]
+- [`953f5eaf`](http://github.com/seleniumhq/docker-selenium/commit/953f5eaf744528dd2640c04e9a238c4b83da28b2) - Update Helm release traefik to v43 (#3328) :: renovate[bot]
+- [`3eac0c24`](http://github.com/seleniumhq/docker-selenium/commit/3eac0c2418b646d193f434e531533119f14d633a) - [ci] Update chart 0.65.1 changelog :: Selenium CI Bot
+
 ## :heavy_check_mark: selenium-grid-0.65.1
 
 - Chart is using image tag 4.54.0-20261124
