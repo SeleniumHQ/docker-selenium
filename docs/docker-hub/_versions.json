@@ -14,6 +14,10 @@
       "browser": "159.0",
       "driver": "159.0"
     },
+    "chrome-for-testing": {
+      "browser": "159.0",
+      "driver": "159.0"
+    },
     "chromium": {
       "browser": "156.0",
       "driver": "156.0",
