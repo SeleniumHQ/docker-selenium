@@ -727,6 +727,33 @@ components:
     subscribePort: 4443
     # -- NodePort exposed where to subscribe for events
     subscribeNodePort: 30443
+    # -- Startup probe settings for Event Bus (httpGet on its port)
+    startupProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 5
+      failureThreshold: 10
+      timeoutSeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+    # -- Readiness probe settings for Event Bus
+    readinessProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 12
+      failureThreshold: 10
+      timeoutSeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+    # -- Liveness probe settings for Event Bus
+    livenessProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 60
+      failureThreshold: 30
+      timeoutSeconds: 60
+      periodSeconds: 60
+      successThreshold: 1
     # -- Resources for event-bus container
     resources:
       requests:
@@ -790,6 +817,33 @@ components:
     annotations: {}
     # -- Session Map container port
     port: 5556
+    # -- Startup probe settings for Session Map (httpGet on its port)
+    startupProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 5
+      failureThreshold: 10
+      timeoutSeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+    # -- Readiness probe settings for Session Map
+    readinessProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 12
+      failureThreshold: 10
+      timeoutSeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+    # -- Liveness probe settings for Session Map
+    livenessProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 60
+      failureThreshold: 30
+      timeoutSeconds: 60
+      periodSeconds: 60
+      successThreshold: 1
     # -- Resources for Session Map container
     resources:
       requests:
@@ -881,6 +935,33 @@ components:
     port: 5559
     # -- Session Queue expose NodePort
     nodePort: 30559
+    # -- Startup probe settings for Session Queue (httpGet on its port)
+    startupProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 5
+      failureThreshold: 10
+      timeoutSeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+    # -- Readiness probe settings for Session Queue
+    readinessProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 12
+      failureThreshold: 10
+      timeoutSeconds: 10
+      periodSeconds: 10
+      successThreshold: 1
+    # -- Liveness probe settings for Session Queue
+    livenessProbe:
+      enabled: true
+      path: /readyz
+      initialDelaySeconds: 60
+      failureThreshold: 30
+      timeoutSeconds: 60
+      periodSeconds: 60
+      successThreshold: 1
     # -- Resources for Session Queue container
     resources:
       requests:

@@ -611,6 +611,24 @@ class ChartTemplateTests(unittest.TestCase):
         self.assertEqual(rule['backendRefs'], [{'name': f'{RELEASE_NAME}selenium-router', 'port': 4444}])
         self.assertEqual(rule['timeouts'], {'request': '3600s', 'backendRequest': '3600s'})
 
+    def test_probes_in_event_bus_session_map_and_session_queue(self):
+        resources_name = [
+            f'{RELEASE_NAME}selenium-event-bus',
+            f'{RELEASE_NAME}selenium-session-map',
+            f'{RELEASE_NAME}selenium-session-queue',
+        ]
+        count = 0
+        for doc in LIST_OF_DOCUMENTS:
+            if doc['metadata']['name'] in resources_name and doc['kind'] == 'Deployment':
+                logger.info(f"Assert startup, readiness and liveness probes are set in {doc['metadata']['name']}")
+                container = doc['spec']['template']['spec']['containers'][0]
+                port = container['ports'][0]['containerPort']
+                for probe in ['startupProbe', 'readinessProbe', 'livenessProbe']:
+                    self.assertEqual(container[probe]['httpGet']['path'], '/readyz')
+                    self.assertEqual(container[probe]['httpGet']['port'], port)
+                count += 1
+        self.assertEqual(count, len(resources_name), "No event bus, session map or session queue Deployments found")
+
 
 if __name__ == '__main__':
     failed = False
