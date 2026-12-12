@@ -10,6 +10,10 @@
     "patch": "0"
   },
   "browsers": {
+    "chrome": {
+      "browser": "159.0",
+      "driver": "159.0"
+    },
     "chromium": {
       "browser": "156.0",
       "driver": "156.0",
