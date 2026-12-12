@@ -8,7 +8,8 @@ ARG VERSION
 ARG RELEASE=selenium-${VERSION}
 # Default value should be aligned with upstream Selenium (https://github.com/SeleniumHQ/selenium/blob/trunk/MODULE.bazel)
 ARG OPENTELEMETRY_VERSION=1.68.0
-ARG GRPC_VERSION=1.84.0
+# Not pinned upstream any more. 1.86.0 brings guava 33.7.2-android (CVE-2026-102554 fixed in 33.7.2).
+ARG GRPC_VERSION=1.86.0
 ARG NETTY_VERSION=4.2.21.Final
 ARG CS_VERSION=2.1.27
 ARG ENVSUBST_VERSION=1.5.8
@@ -51,7 +52,12 @@ ENV DEBIAN_FRONTEND=noninteractive \
 #    && echo "deb [arch=arm64] http://ports.ubuntu.com/ubuntu-ports resolute main restricted universe multiverse" >> /etc/apt/sources.list \
 #    && echo "deb-src [arch=arm64] http://ports.ubuntu.com/ubuntu-ports resolute main restricted universe multiverse" >> /etc/apt/sources.list
 
-RUN apt-get -qqy update \
+# /usr/bin/pebble ships in the ubuntu:resolute image itself (no apt package owns it,
+# so `apt-get upgrade` never updates it) and is built with an older Go, which
+# Docker Scout reports as fixable Go stdlib CVEs. Selenium uses supervisord and
+# never runs pebble, so remove it.
+RUN rm -f /usr/bin/pebble \
+  && apt-get -qqy update \
   && apt-get upgrade -yq \
   && apt-get -qqy --no-install-recommends install \
     acl \

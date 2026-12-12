@@ -1,0 +1,30 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/SeleniumHQ/docker-selenium/blob/trunk/.github/vex/pip-vendored-setuptools.vex.json",
+  "author": "SeleniumHQ docker-selenium maintainers",
+  "timestamp": "2026-12-12T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": { "name": "CVE-2025-47273" },
+      "products": [ { "@id": "__IMAGE_PURL__", "subcomponents": [ { "@id": "pkg:pypi/setuptools@70.3.0" } ] } ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "setuptools 70.3.0 is reported from pip's vendored SBOM (pip/_vendor/bom.cdx.json). pip vendors only pkg_resources from setuptools; the vulnerable PackageIndex download code (setuptools.package_index) is not in the image."
+    },
+    {
+      "vulnerability": { "name": "CVE-2026-59890" },
+      "products": [ { "@id": "__IMAGE_PURL__", "subcomponents": [ { "@id": "pkg:pypi/setuptools@70.3.0" } ] } ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "setuptools 70.3.0 is reported from pip's vendored SBOM. pip vendors only pkg_resources; the sdist FileList / MANIFEST.in code (setuptools.command.sdist, distutils filelist) is not in the image, and no sdist is built in it."
+    },
+    {
+      "vulnerability": { "name": "GHSA-xmj3-9gf7-h52w" },
+      "products": [ { "@id": "__IMAGE_PURL__", "subcomponents": [ { "@id": "pkg:pypi/setuptools@70.3.0" } ] } ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "setuptools 70.3.0 is reported from pip's vendored SBOM. pip vendors only pkg_resources, which reads namespace_packages.txt as metadata; the legacy wheel installation code (setuptools.wheel) that writes __init__.py files is not in the image. The advisory is also Windows-only."
+    }
+  ]
+}

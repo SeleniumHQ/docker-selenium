@@ -116,6 +116,18 @@ jobs:
 
       # Scout reads the SBOM attestation the images are already built with
       # (--sbom=true --attest type=provenance,mode=max), so nothing is pulled.
+      # Reviewed "not affected" statements in .github/vex, rendered for this image
+      # and tag: Scout matches a VEX product on pkg:docker/<namespace>/<image>@<tag>.
+      - name: VEX statements for this image
+        env:
+          IMAGE_PURL: pkg:docker/${{ vars.DOCKER_NAMESPACE || 'selenium' }}/${{ matrix.image }}@${{ inputs.tag || 'latest' }}
+        run: |
+          mkdir -p vex
+          for f in .github/vex/*.vex.json; do
+            sed "s#__IMAGE_PURL__#${IMAGE_PURL}#g" "$f" > "vex/$(basename "$f")"
+          done
+          ls vex
+
       - name: Fixable CVEs, SARIF for the Security tab
         id: sarif
         continue-on-error: true
@@ -126,6 +138,8 @@ jobs:
           dockerhub-user: ${{ secrets.DOCKER_USERNAME }}
           dockerhub-password: ${{ secrets.DOCKER_PASSWORD }}
           only-fixed: true
+          only-vex-affected: true
+          vex-location: vex
           sarif-file: scout-${{ matrix.image }}.sarif
           write-comment: false
           summary: false
