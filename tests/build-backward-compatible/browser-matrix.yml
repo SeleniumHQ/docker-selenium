@@ -15,6 +15,7 @@ matrix:
       CFT_VERSION: 159.0.8154.59
       CHROME_VERSION: google-chrome-stable=159.0.8154.58-1
       CHROME_PLATFORMS: linux/amd64,linux/arm64
+      EDGE_VERSION: microsoft-edge-stable=159.0.4402.55-1
     '158':
       FIREFOX_VERSION: 158.0.1
       FIREFOX_PLATFORMS: linux/amd64,linux/arm64
