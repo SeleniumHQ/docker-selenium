@@ -10,7 +10,7 @@ metadata:
     {{- include "seleniumGrid.commonLabels" $ | nindent 4 }}
 spec:
   strategy:
-    {{- template "seleniumGrid.updateStrategy" (list $.Values.components.sessionMap $.Values.global.seleniumGrid) }}
+    {{- template "seleniumGrid.updateStrategy" (list $.Values.components.sessionMap $.Values.global.seleniumGrid (include "seleniumGrid.component.replicaCount" .Values.components.sessionMap)) }}
   replicas: {{ include "seleniumGrid.component.replicaCount" .Values.components.sessionMap }}
   revisionHistoryLimit: {{ .Values.global.seleniumGrid.revisionHistoryLimit }}
   selector:

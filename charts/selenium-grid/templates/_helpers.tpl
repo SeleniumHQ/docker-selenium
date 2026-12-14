@@ -351,16 +351,25 @@ triggers:
 
 {{/*
 Component update strategy template
+Params: component values, global values, and optionally the component's replica count.
+A component that runs more than one replica and sets no updateStrategy of its own rolls
+instead of inheriting a global Recreate, so the other replicas keep serving during a rollout.
 */}}
 {{- define "seleniumGrid.updateStrategy" -}}
 {{- $value := index . 0 -}}
 {{- $global := index . 1 -}}
+{{- $replicas := 1 -}}
+{{- if gt (len .) 2 -}}
+{{- $replicas = index . 2 | int -}}
+{{- end -}}
 {{- $spec := toYaml (dict) -}}
 {{- if not (empty $global.updateStrategy) -}}
 {{- $spec = merge $global.updateStrategy ($spec | fromYaml) | toYaml -}}
 {{- end -}}
 {{- if not (empty $value.updateStrategy) -}}
 {{- $spec = merge $value.updateStrategy ($spec | fromYaml) | toYaml -}}
+{{- else if and (gt $replicas 1) (eq ($spec | fromYaml).type "Recreate") -}}
+{{- $spec = merge (dict "type" "RollingUpdate") ($spec | fromYaml) | toYaml -}}
 {{- end -}}
 {{/* If final result is Recreate, update a clean object */}}
 {{- if eq ($spec | fromYaml).type "Recreate" }}

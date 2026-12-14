@@ -367,14 +367,17 @@ class ChartTemplateTests(unittest.TestCase):
         recreate = [
             f'{RELEASE_NAME}selenium-distributor',
             f'{RELEASE_NAME}selenium-event-bus',
-            f'{RELEASE_NAME}selenium-router',
-            f'{RELEASE_NAME}selenium-session-map',
             f'{RELEASE_NAME}selenium-session-queue',
             f'{RELEASE_NAME}selenium-node-chrome',
             f'{RELEASE_NAME}selenium-node-edge',
             f'{RELEASE_NAME}selenium-node-firefox',
         ]
-        rolling = []
+        # More than one replica and no updateStrategy of their own: they roll instead of
+        # inheriting the global Recreate (the session map has an external datastore).
+        rolling = [
+            f'{RELEASE_NAME}selenium-router',
+            f'{RELEASE_NAME}selenium-session-map',
+        ]
         count_recreate = 0
         count_rolling = 0
         for doc in LIST_OF_DOCUMENTS:
