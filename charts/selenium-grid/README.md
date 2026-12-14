@@ -302,6 +302,17 @@ autoscaling:
 
 ### Settings when scalingType with `job`
 
+Node pod `terminationGracePeriodSeconds` is 30 seconds. `autoscaling.terminationGracePeriodSeconds` is not applied. Set `.terminationGracePeriodSeconds` on a node to widen that node. The chart keeps the larger of 30 and the node value, so a value below 30 stays 30.
+
+```yaml
+autoscaling:
+  terminationGracePeriodSeconds: 3600 #not applied for job
+chromeNode:
+  terminationGracePeriodSeconds: 7200 #7200
+firefoxNode:
+  terminationGracePeriodSeconds: 10 #stays 30
+```
+
 Settings that KEDA [ScaledJob spec](https://keda.sh/docs/latest/concepts/scaling-jobs/#scaledjob-spec) supports can be set via `autoscaling.scaledJobOptions`.
 
 Expected that with default configuration in KEDA resource, autoscaling behavior should be correct. Hence, in chart values, we keep the config key `autoscaling.scaledJobOptions.scalingStrategy.strategy` is `accurate`.

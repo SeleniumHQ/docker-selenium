@@ -31,6 +31,23 @@ class ScaledJobTemplateTests(unittest.TestCase):
             self.assertEqual(spec.get("minReplicaCount"), 0)
             self.assertEqual(spec.get("successfulJobsHistoryLimit"), 0)
 
+    def test_terminationGracePeriodSeconds_in_job_autoscaling(self):
+        scaled_jobs = {
+            doc["metadata"]["name"]: doc for doc in LIST_OF_DOCUMENTS if doc and doc.get("kind") == "ScaledJob"
+        }
+        # autoscaling.terminationGracePeriodSeconds is 3600 and is not applied.
+        # Per-node values above 30 are kept. A value below 30 is clamped to 30.
+        expected = {
+            "selenium-node-chrome": 7200,
+            "selenium-node-firefox": 720,
+            "selenium-node-edge": 30,
+            "selenium-node-relay": 30,
+        }
+        for name, period in expected.items():
+            logger.info(f"Assert terminationGracePeriodSeconds is set in resource {name}")
+            pod_spec = scaled_jobs[name]["spec"]["jobTargetRef"]["template"]["spec"]
+            self.assertEqual(pod_spec["terminationGracePeriodSeconds"], period)
+
     def test_scheduler_name_set_only_where_configured(self):
         scaled_jobs = {
             doc["metadata"]["name"]: doc for doc in LIST_OF_DOCUMENTS if doc and doc.get("kind") == "ScaledJob"
