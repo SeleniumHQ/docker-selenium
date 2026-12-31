@@ -22,7 +22,7 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | https://cloudpirates-io.github.io/helm-charts | redis | ^0.42.0 |
 | https://jaegertracing.github.io/helm-charts | jaeger | ^4.0.0 |
 | https://kedacore.github.io/charts | keda | ^2.21.0 |
-| https://prometheus-community.github.io/helm-charts | kube-prometheus-stack | ^96.0.0 |
+| https://prometheus-community.github.io/helm-charts | kube-prometheus-stack | ^97.0.0 |
 | https://traefik.github.io/charts | traefik | ^43.0.0 |
 
 ## Values
@@ -71,6 +71,10 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | tls.ingress.defaultIPList | list | `[]` |  |
 | tls.secretFilesImportFrom | string | `"certs/**"` | Cert files will be imported from chart directory if not specified |
 | tls.secretFiles | object | `{"server.jks":"","server.pass":"","tls.crt":"","tls.key":""}` | File names for the TLS certificate and key to import |
+| tls.secretFiles."tls.crt" | string | `""` | Key to set contents for certificate file via --set-file |
+| tls.secretFiles."tls.key" | string | `""` | Key to set contents for private key file via --set-file |
+| tls.secretFiles."server.jks" | string | `""` | Key to set contents for trust store file via --set-file |
+| tls.secretFiles."server.pass" | string | `""` | Key to set contents for trust store password file via --set-file |
 | tls.certVolumeMountPath | string | `"/opt/selenium/secrets"` | All files for TLS will be mounted to the server components under directory |
 | tls.certificateFile | string | `"tls.crt"` | Cert file will be mounted to server components as a volume |
 | tls.privateKeyFile | string | `"tls.key"` | Key file will be mounted to server components as a volume |
@@ -149,7 +153,7 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | distributorConfigMap.defaultMode | int | `493` | Default mode for ConfigMap is mounted as file |
 | distributorConfigMap.extraScriptsImportFrom | string | `"configs/distributor/**"` | Directory where the extra scripts are imported to ConfigMap by default (if given a relative path, it should be in chart's directory) |
 | distributorConfigMap.extraScriptsDirectory | string | `"/opt/bin"` | Directory where the extra scripts are mounted to |
-| distributorConfigMap.extraScripts."distributorProbe.sh" | string | `""` |  |
+| distributorConfigMap.extraScripts."distributorProbe.sh" | string | `""` | Key to set contents for script file via --set-file |
 | distributorConfigMap.scriptVolumeMountName | string | `nil` | Name of volume mount is used to mount scripts in the ConfigMap. Default is same as this configMap name |
 | distributorConfigMap.annotations | object | `{}` | Custom annotations for configmap |
 | routerConfigMap.nameOverride | string | `nil` | Override the name of the router configMap |
@@ -157,8 +161,8 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | routerConfigMap.defaultMode | int | `493` | Default mode for ConfigMap is mounted as file |
 | routerConfigMap.extraScriptsImportFrom | string | `"configs/router/**"` | Directory where the extra scripts are imported to ConfigMap by default (if given a relative path, it should be in chart's directory) |
 | routerConfigMap.extraScriptsDirectory | string | `"/opt/bin"` | Directory where the extra scripts are mounted to |
-| routerConfigMap.extraScripts."routerGraphQLUrl.sh" | string | `""` |  |
-| routerConfigMap.extraScripts."routerProbe.sh" | string | `""` |  |
+| routerConfigMap.extraScripts."routerGraphQLUrl.sh" | string | `""` | Key to set contents for script file via --set-file |
+| routerConfigMap.extraScripts."routerProbe.sh" | string | `""` | Key to set contents for script file via --set-file |
 | routerConfigMap.scriptVolumeMountName | string | `nil` | Name of volume mount is used to mount scripts in the ConfigMap |
 | routerConfigMap.annotations | object | `{}` | Custom annotations for configmap |
 | nodeConfigMap.nameOverride | string | `nil` | Override the name of the node configMap |
@@ -166,10 +170,10 @@ A Helm chart for creating a Selenium Grid Server in Kubernetes
 | nodeConfigMap.defaultMode | int | `493` | Default mode for ConfigMap is mounted as file |
 | nodeConfigMap.extraScriptsImportFrom | string | `"configs/node/**"` | Directory where the extra scripts are imported to ConfigMap by default (if given a relative path, it should be in chart's directory) |
 | nodeConfigMap.extraScriptsDirectory | string | `"/opt/bin"` | Directory where the extra scripts are mounted to |
-| nodeConfigMap.extraScripts."nodeGridUrl.sh" | string | `""` |  |
-| nodeConfigMap.extraScripts."nodePreStop.sh" | string | `""` |  |
-| nodeConfigMap.extraScripts."nodeProbe.sh" | string | `""` |  |
-| nodeConfigMap.extraScripts."nodeProbeReadiness.sh" | string | `""` |  |
+| nodeConfigMap.extraScripts."nodeGridUrl.sh" | string | `""` | Key to set contents for script file via --set-file |
+| nodeConfigMap.extraScripts."nodePreStop.sh" | string | `""` | Key to set contents for script file via --set-file |
+| nodeConfigMap.extraScripts."nodeProbe.sh" | string | `""` | Key to set contents for script file via --set-file |
+| nodeConfigMap.extraScripts."nodeProbeReadiness.sh" | string | `""` | Key to set contents for script file via --set-file |
 | nodeConfigMap.scriptVolumeMountName | string | `nil` | Name of volume mount is used to mount scripts in the ConfigMap |
 | nodeConfigMap.leftoversCleanup.enabled | bool | `false` | Enable feature automatic browser leftovers cleanup stuck browser processes, tmp files |
 | nodeConfigMap.leftoversCleanup.jobIntervalInSecs | int | `3600` | Interval in seconds to run the cleanup job |
